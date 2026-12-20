@@ -1,12 +1,13 @@
  import Head from 'next/head';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image'
+import Link from 'next/link';
 import pray from './pray.jpg'
 import SaintsCardsSection from '@/Components/SaintsCardsSection';
-export default function About() {
+  export default function About() {
 // مصفوفة تحتوي على نص الآية مدمجًا معه الشاهد بحسب ترجمة فاندايك
 const phrases = [
-  "أَيْضًا إِذَا سِرْتُ فِي وَادِي ظِلِّ الْمَوْتِ لاَ أَخَافُ شَرًّا، لأَنَّكَ أَنْتَ مَعِي. عَصَاكَ وَعُكَّازُكَ هُمَا يُعَزِّيَانِنِي. (مزمور 23: 4)",
+  "أَيْضًا إِذَا سِرْتُ فِي وَادِي ظِلِّ الْمَوْتِ لاَ أَخَافُ شَرًّا، لأَنَّكَ أَنْتَ مَعِي. عَصَاكَ وَعُكَّازُكَ هُمَا يُعَزِّيَانِنِي. (مزمور 23: 4)",
   "سَلاَمًا أَتْرُكُ لَكُمْ. سَلاَمِي أُعْطِيكُمْ. لَيْسَ كَمَا يُعْطِي الْعَالَمُ أُعْطِيكُمْ أَنَا. لاَ تَضْطَرِبْ قُلُوبُكُمْ وَلاَ تَرْهَبْ. (يوحنا 14: 27)",
   " عِيشُوا بِالسَّلاَمِ، وَإِلهُ الْمَحَبَّةِ وَالسَّلاَمِ سَيَكُونُ مَعَكُمْ. (2 كورنثوس 13: 11)",
   "«وَمَحَبَّةً أَبَدِيَّةً أَحْبَبْتُكِ، مِنْ أَجْلِ ذلِكَ أَدَمْتُ لَكِ الرَّحْمَةَ. (إرميا 31: 3)",
@@ -88,12 +89,23 @@ const phrases = [
 
 
       </div>
+      <div className="flex justify-center px-4 pb-2" dir="rtl">
+        <Link
+          href="/church-history"
+          className="inline-flex items-center gap-2 rounded-full border border-[#7E1215]/20 bg-[#7E1215] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#650e11] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E1215] focus-visible:ring-offset-2"
+        >
+          <span>اكتشف تاريخ كنيستنا</span>
+          <span aria-hidden="true">←</span>
+        </Link>
+      </div>
 <div style={{ maxWidth: '97%', margin: '0 auto', padding: '2rem 0' ,  }}>
 <SaintsCardsSection
           basePath="/saints"
           mobileIntervalMs={10_000}
         />
-</div>
+
+ </div>
+
       <div className="max-w-[90%] mx-auto p-4 bg-white shadow-md rounded-lg my-10">
         <iframe
           title="SoundCloud Player"
