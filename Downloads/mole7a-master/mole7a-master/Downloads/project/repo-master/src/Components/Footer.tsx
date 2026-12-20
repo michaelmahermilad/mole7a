@@ -61,7 +61,7 @@ function Footer() {
 </a>
 
 <a
-  href="https://wa.me/201556948100" 
+  href="https://www.whatsapp.com/channel/0029VbBbgJT4o7qQB723Jw0x"
   target="_blank"
   rel="noopener noreferrer"
   aria-label="WhatsApp"
