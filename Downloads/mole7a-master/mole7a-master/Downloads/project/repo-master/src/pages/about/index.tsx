@@ -1,5 +1,4 @@
  import Head from 'next/head';
-import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image'
 import pray from './pray.jpg'
@@ -31,8 +30,6 @@ const phrases = [
 
     return () => clearInterval(interval);
   }, []);
-  const router = useRouter();
-  
   return (
     <div>
 
@@ -95,9 +92,6 @@ const phrases = [
 <SaintsCardsSection
           basePath="/saints"
           mobileIntervalMs={10_000}
-          onSelectSaint={(saint) => {
-            void router.push(`/saints/${saint.slug}`);
-          }}
         />
 </div>
       <div className="max-w-[90%] mx-auto p-4 bg-white shadow-md rounded-lg my-10">
