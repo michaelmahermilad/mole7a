@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import SaintsCardsSection from '@/Components/SaintsCardsSection';
  
 interface HistorySection {
@@ -142,12 +142,32 @@ const CHURCH_HISTORY_SECTIONS: HistorySection[] = [
 ];
 
 export const ChurchHistorySection: React.FC = () => {
-  const [activeTabId, setActiveTabId] = useState<string>('all');
+  const [activeSectionId, setActiveSectionId] = useState<string>('all');
 
   const visibleSections =
-    activeTabId === 'all'
+    activeSectionId === 'all'
       ? CHURCH_HISTORY_SECTIONS
-      : CHURCH_HISTORY_SECTIONS.filter((sec) => sec.id === activeTabId);
+      : CHURCH_HISTORY_SECTIONS.filter((section) => section.id === activeSectionId);
+
+  useEffect(() => {
+    if (activeSectionId === 'all') return;
+    document.getElementById(activeSectionId)?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }, [activeSectionId]);
+
+  const selectSection = (sectionId: string) => {
+    if (activeSectionId === sectionId) {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+      return;
+    }
+
+    setActiveSectionId(sectionId);
+  };
 
   return (
     <section
@@ -166,15 +186,15 @@ export const ChurchHistorySection: React.FC = () => {
             تاريخ إنشاء كنيسة السيدة العذراء بالمليحة بحدائق القبة
           </h1>
 
-          {/* أزرار تصفية سريعة للأقسام */}
-          <div className="mt-5 flex flex-wrap gap-2">
+          <nav aria-label="الانتقال إلى أقسام تاريخ الكنيسة" className="mt-5 flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setActiveTabId('all')}
+              onClick={() => setActiveSectionId('all')}
+              aria-pressed={activeSectionId === 'all'}
               className={`rounded-xl border px-3.5 py-1.5 text-xs font-bold transition ${
-                activeTabId === 'all'
+                activeSectionId === 'all'
                   ? 'border-amber-300 bg-amber-400/20 text-amber-200'
-                  : 'border-white/15 bg-white/5 text-slate-200 hover:border-amber-300/50'
+                  : 'border-white/15 bg-white/5 text-slate-200 hover:border-amber-300/60'
               }`}
             >
               عرض الكل
@@ -183,27 +203,35 @@ export const ChurchHistorySection: React.FC = () => {
               <button
                 key={sec.id}
                 type="button"
-                onClick={() => setActiveTabId(sec.id)}
-                className={`rounded-xl border px-3.5 py-1.5 text-xs font-bold transition ${
-                  activeTabId === sec.id
+                onClick={() => selectSection(sec.id)}
+                aria-pressed={activeSectionId === sec.id}
+                className={`rounded-xl border px-3.5 py-1.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+                  activeSectionId === sec.id
                     ? 'border-amber-300 bg-amber-400/20 text-amber-200'
-                    : 'border-white/15 bg-white/5 text-slate-200 hover:border-amber-300/50'
+                    : 'border-white/15 bg-white/5 text-slate-200 hover:border-amber-300/60 hover:bg-amber-400/10 hover:text-amber-200'
                 }`}
               >
                 {sec.title.split('—')[0].trim()}
               </button>
             ))}
-          </div>
+          </nav>
         </header>
    <div className="px-1 pb-8 sm:px-1">
         <SaintsCardsSection />
       </div>
         <div className="mt-8 space-y-10">
-          {visibleSections.map((section) => (
-            <article
-              key={section.id}
-              className="rounded-2xl border border-white/10 bg-black/25 p-5 sm:p-7"
-            >
+          {visibleSections.map((section) => {
+            const sectionIndex = CHURCH_HISTORY_SECTIONS.findIndex(
+              (item) => item.id === section.id
+            );
+            const nextSection = CHURCH_HISTORY_SECTIONS[sectionIndex + 1];
+
+            return (
+              <article
+                key={section.id}
+                id={section.id}
+                className="scroll-mt-28 rounded-2xl border border-white/10 bg-black/25 p-5 sm:p-7"
+              >
               <h2 className="mb-4 flex items-center gap-3 text-xl font-extrabold text-amber-300">
                 <span className="h-6 w-1 rounded-full bg-amber-400" />
                 <span>{section.title}</span>
@@ -244,8 +272,21 @@ export const ChurchHistorySection: React.FC = () => {
                   ))}
                 </div>
               )}
-            </article>
-          ))}
+              {nextSection && (
+                <div className="mt-7 flex justify-start">
+                  <button
+                    type="button"
+                    onClick={() => selectSection(nextSection.id)}
+                    className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-2 text-sm font-bold text-amber-200 transition hover:border-amber-300/60 hover:bg-amber-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  >
+                    <span>القسم التالي: {nextSection.title.split('—')[0].trim()}</span>
+                    <span aria-hidden="true">←</span>
+                  </button>
+                </div>
+              )}
+              </article>
+            );
+          })}
         </div>
       </div>
    
