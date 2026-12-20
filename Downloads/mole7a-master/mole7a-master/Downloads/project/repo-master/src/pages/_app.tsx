@@ -9,7 +9,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
 
     const defaultTitle = "الموقع الالكتروني لكنيسة العذراء القديسة مريم بالمليحة";
-  const siteUrl = "https://stmarychurch-elmoleha.vercel.app/";
+  const siteUrl = "https://stmarychurch-elmoleha.vercel.app";
     const defaultImage = `${siteUrl}/logo.webp`;
     const defaultDescription = "الموقع الرسمي لكنيسة السيدة العذراء مريم بالمليحة.";
   return   <>    <Head>
