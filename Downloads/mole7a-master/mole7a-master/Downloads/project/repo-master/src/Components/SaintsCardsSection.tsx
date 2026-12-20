@@ -90,7 +90,7 @@ export const SaintsCardsSection: React.FC<SaintsCardsSectionProps> = ({
         dir="rtl"
 
         
-        className="group relative flex h-full w-full shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-amber-400/35 bg-gradient-to-b from-[#7E1215] via-[#07132c] to-[#05080f] p-6 text-right text-white shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300/80 hover:shadow-[0_24px_55px_rgba(212,175,55,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:w-[360px]"
+        className="group relative flex h-full w-full shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-amber-400/35 bg-gradient-to-b from-[#7E1215] via-[#07132c] to-[#05080f] p-6 text-right text-white shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300/80 hover:shadow-[0_24px_55px_rgba(212,175,55,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:w-[360px]"
       >
         <span
           aria-hidden="true"
@@ -144,7 +144,7 @@ export const SaintsCardsSection: React.FC<SaintsCardsSectionProps> = ({
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
-      className="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-[#7E1215] py-10 my-10 text-white"
+      className="relative overflow-hidden rounded-xl border border-amber-400/25 bg-[#7E1215] py-10 my-10 text-white"
     >
       <style>{`
         @keyframes saintsMarqueeRtl {
@@ -157,7 +157,7 @@ export const SaintsCardsSection: React.FC<SaintsCardsSectionProps> = ({
         }
         .saints-marquee-track {
           display: flex;
-          width: 90%;
+          width: 97%;
           gap: 1.25rem;
           animation: saintsMarqueeRtl var(--marquee-duration, 42s) linear infinite;
           will-change: transform;

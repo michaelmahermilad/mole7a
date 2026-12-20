@@ -195,7 +195,7 @@ export const ChurchHistorySection: React.FC = () => {
             ))}
           </div>
         </header>
-   <div className="px-2 pb-8 sm:px-9">
+   <div className="px-1 pb-8 sm:px-1">
         <SaintsCardsSection />
       </div>
         <div className="mt-8 space-y-10">
@@ -210,7 +210,7 @@ export const ChurchHistorySection: React.FC = () => {
               </h2>
 
               {section.paragraphs.length > 0 && (
-                <div className="space-y-4 text-[15.5px] leading-8 text-slate-100/95">
+                <div className="space-y-4 text-[13px] leading-8 text-slate-100/95">
                   {section.paragraphs.map((paragraph, index) => (
                     <p key={`${section.id}-p-${index}`}>{paragraph}</p>
                   ))}
@@ -234,7 +234,7 @@ export const ChurchHistorySection: React.FC = () => {
                         {list.items.map((item, itemIndex) => (
                           <li
                             key={`${section.id}-item-${listIndex}-${itemIndex}`}
-                            className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 leading-7"
+                            className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2.5 leading-7"
                           >
                             {item}
                           </li>
