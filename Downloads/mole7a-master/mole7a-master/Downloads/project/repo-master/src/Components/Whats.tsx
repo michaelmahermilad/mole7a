@@ -29,7 +29,7 @@ const periods = [
 ];
 
 const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+201120322139";
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+201220805650";
 
 type FormData = {
   name: string;
@@ -185,7 +185,7 @@ export default function Whats() {
 
   function sendWhatsApp() {
     const message = `
-✝ *طلب خدمة كنسية*
+*طلب خدمة كنسية*
 
 *الاسم:* ${form.name}
 *رقم الهاتف:* ${form.phone}
@@ -202,7 +202,7 @@ ${form.notes.trim() || "لا توجد"}
 
 ــــــــــــــــــــــــــ
 برجاء تأكيد إمكانية تحديد الموعد.
-شكراً لحضراتكم ✝
+شكراً لحضراتكم 
     `.trim();
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
