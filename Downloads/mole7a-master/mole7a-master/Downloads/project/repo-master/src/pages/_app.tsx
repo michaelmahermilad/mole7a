@@ -5,12 +5,14 @@ import { RecoilRoot } from 'recoil';
 import Layout from "./Layout";
 import Head from "next/head";
 
-export default function App({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps, router }: AppProps) {
 
 
     const defaultTitle = "الموقع الالكتروني لكنيسة العذراء القديسة مريم بالمليحة";
   const siteUrl = "https://stmarychurch-elmoleha.vercel.app";
-    const defaultImage = `${siteUrl}/social-preview.jpg`;
+    const defaultImage = `${siteUrl}/social-preview.jpg?v=2`;
+    const routePath = router.asPath.split(/[?#]/, 1)[0].replace(/\/+$/, "");
+    const canonicalUrl = `${siteUrl}${routePath}`;
     const defaultDescription = "الموقع الرسمي لكنيسة السيدة العذراء مريم بالمليحة.";
   return   <>    <Head>
         {/* Default title (will be replaced if page sets one) */}
@@ -27,7 +29,8 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={defaultTitle} />
-        <meta property="og:url" content={siteUrl} />
+        <meta property="og:url" content={canonicalUrl} />
+        <link rel="canonical" href={canonicalUrl} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={defaultTitle} />
         <meta name="twitter:description" content={defaultDescription} />
