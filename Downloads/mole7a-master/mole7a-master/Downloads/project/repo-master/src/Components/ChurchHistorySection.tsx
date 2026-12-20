@@ -195,7 +195,7 @@ export const ChurchHistorySection: React.FC = () => {
             ))}
           </div>
         </header>
-   <div className="px-5 pb-8 sm:px-9">
+   <div className="px-2 pb-8 sm:px-9">
         <SaintsCardsSection />
       </div>
         <div className="mt-8 space-y-10">
