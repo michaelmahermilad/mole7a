@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image'
-
+import Whats from '@/Components/Whats';
 export default function About() {
   const phrases = [
     "وَلْيَمْلَأْكُمْ إِلَهُ الرَّجَاءِ كُلَّ سُرُورٍ وَسَلاَمٍ فِي الإِيمَانِ، لِتَزْدَادُوا فِي الرَّجَاءِ بِقُوَّةِ الرُّوحِ الْقُدُسِ. ",
@@ -120,7 +120,7 @@ export default function About() {
 
           </section>
 
-
+<Whats/>
         
         </div>
 
