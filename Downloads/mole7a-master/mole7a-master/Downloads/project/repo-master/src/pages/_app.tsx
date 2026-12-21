@@ -10,9 +10,11 @@ export default function App({ Component, pageProps, router }: AppProps) {
 
     const defaultTitle = "الموقع الالكتروني لكنيسة العذراء القديسة مريم بالمليحة";
   const siteUrl = "https://stmarychurch-elmoleha.vercel.app";
-    const defaultImage = `${siteUrl}/social-preview.jpg?v=2`;
+    const shareVersion = "3";
+    const defaultImage = `${siteUrl}/social-preview.jpg?v=${shareVersion}`;
     const routePath = router.asPath.split(/[?#]/, 1)[0].replace(/\/+$/, "");
     const canonicalUrl = `${siteUrl}${routePath}`;
+    const shareUrl = `${canonicalUrl}?share=${shareVersion}`;
     const defaultDescription = "الموقع الرسمي لكنيسة السيدة العذراء مريم بالمليحة.";
   return   <>    <Head>
         {/* Default title (will be replaced if page sets one) */}
@@ -29,7 +31,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={defaultTitle} />
-        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:url" content={shareUrl} />
         <link rel="canonical" href={canonicalUrl} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={defaultTitle} />

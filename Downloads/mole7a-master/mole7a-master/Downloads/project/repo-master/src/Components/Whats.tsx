@@ -5,7 +5,6 @@ import { useState, type ReactNode } from "react";
 
 const services = [
   { name: "سر مسحة المرضى", icon: "✝", description: "طلب صلاة ومسحة للمريض" },
-  { name: "صلاة قنديل", icon: "🕯", description: "طلب صلاة القنديل" },
   { name: "صلاة حميم", icon: "🙏", description: "طلب صلاة حميم" },
   { name: "افتقاد", icon: "🏠", description: "طلب افتقاد رعوي" },
   { name: "تبريك منازل", icon: "⌂", description: "طلب صلاة وتبريك المنزل" },
@@ -29,7 +28,7 @@ const periods = [
 ];
 
 const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+201220805650";
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+201284264273";
 
 type FormData = {
   name: string;
