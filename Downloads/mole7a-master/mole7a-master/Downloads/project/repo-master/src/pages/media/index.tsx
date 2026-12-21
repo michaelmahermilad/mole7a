@@ -1,11 +1,11 @@
 import Script from 'next/script'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 declare global {
   interface Window {
     FB?: {
       XFBML: {
-        parse: (root?: HTMLElement | null) => void
+        parse: (root?: HTMLElement | null, callback?: () => void) => void
       }
     }
   }
@@ -23,15 +23,139 @@ const videos = [
 const facebookPage =
   'https://www.facebook.com/people/%D9%83%D9%86%D9%8A%D8%B3%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D8%B9%D8%B0%D8%B1%D8%A7%D8%A1-%D9%85%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%84%D9%8A%D8%AD%D8%A9/100068620561703/?sk=reels_tab'
 
-export default function MediaPage() {
-  const [sdkReady, setSdkReady] = useState(false)
+function FacebookVideoCard({
+  video,
+  sdkReady,
+  sdkError,
+}: {
+  video: string
+  sdkReady: boolean
+  sdkError: boolean
+}) {
+  const cardRef = useRef<HTMLElement>(null)
+  const pluginRef = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(false)
+  const [videoLoaded, setVideoLoaded] = useState(false)
 
   useEffect(() => {
-    const root = document.getElementById('church-facebook-videos')
-    if (sdkReady && root && window.FB) {
-      window.FB.XFBML.parse(root)
+    const card = cardRef.current
+    if (!card) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true)
+      return
     }
-  }, [sdkReady])
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '0px' }
+    )
+
+    observer.observe(card)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const plugin = pluginRef.current
+    if (!inView || !sdkReady || sdkError || !plugin || !window.FB) return
+
+    let listeningForFrame = false
+    const observer = new MutationObserver(() => {
+      const iframe = plugin.querySelector('iframe')
+      if (!iframe || listeningForFrame) return
+
+      listeningForFrame = true
+      iframe.addEventListener('load', () => setVideoLoaded(true), { once: true })
+      iframe.addEventListener('error', () => setVideoLoaded(true), { once: true })
+      observer.disconnect()
+    })
+
+    observer.observe(plugin, { childList: true, subtree: true })
+    window.FB.XFBML.parse(plugin)
+    return () => observer.disconnect()
+  }, [inView, sdkReady, sdkError])
+
+  const showPlayer = inView && sdkReady && !sdkError
+
+  return (
+    <article
+      ref={cardRef}
+      className="w-full max-w-[300px] rounded-2xl border border-[#eee7dc] bg-[#fffdfa] p-2 shadow-[0_8px_24px_rgba(74,54,34,0.06)] transition-shadow hover:shadow-[0_15px_40px_rgba(74,54,34,0.12)]"
+    >
+      <div className="relative min-h-[476px] overflow-hidden rounded-xl bg-[#f2eee7]">
+        {showPlayer && (
+          <div ref={pluginRef} className="flex justify-center">
+            <div
+              className="fb-video"
+              data-href={video}
+              data-width="267"
+              data-show-text="false"
+              data-allowfullscreen="true"
+              data-adapt-container-width="true"
+              data-lazy="true"
+            >
+              <div className="fb-xfbml-parse-ignore">
+                <blockquote cite={video}>
+                  <a href={video}>مشاهدة الفيديو على Facebook</a>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {!videoLoaded && !sdkError && (
+          <div
+            role="status"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#fbf8f1] text-center text-sm text-[#7E1215]"
+          >
+            {inView ? (
+              <span className="h-10 w-10 animate-spin rounded-full border-4 border-[#e5d9c3] border-t-[#7E1215]" />
+            ) : (
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#d9c9a8] bg-white text-xl text-[#b18a45]">
+                ▶
+              </span>
+            )}
+            <span>
+              {inView
+                ? 'جار تحميل الفيديو...'
+                : 'سيظهر الفيديو عند الوصول إليه'}
+            </span>
+          </div>
+        )}
+
+        {sdkError && inView && (
+          <div className="absolute inset-0 flex items-center justify-center bg-[#fbf8f1] p-6 text-center">
+            <a
+              href={video}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#7E1215] underline underline-offset-4"
+            >
+              تعذر تحميل الفيديو — شاهدوه على Facebook
+            </a>
+          </div>
+        )}
+      </div>
+
+      <div className="flex items-center justify-center gap-2 py-3">
+        <span className="text-sm text-[#b18a45]">✝</span>
+        <span className="text-xs font-semibold text-[#7E1215] sm:text-sm">
+          كلمات روحية
+        </span>
+        <span className="text-sm text-[#b18a45]">✝</span>
+      </div>
+    </article>
+  )
+}
+
+export default function MediaPage() {
+  const [sdkReady, setSdkReady] = useState(false)
+  const [sdkError, setSdkError] = useState(false)
 
   return (
     <main dir="rtl" className="min-h-screen   pb-12 text-[#493f39]">
@@ -40,6 +164,7 @@ export default function MediaPage() {
         src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.2"
         strategy="afterInteractive"
         onReady={() => setSdkReady(true)}
+        onError={() => setSdkError(true)}
       />
 
       <header className="w-[96%] m-auto mt-5 relative overflow-hidden rounded-b-[2rem] bg-gradient-to-br from-[#7E1215] via-[#741114] to-[#5f0d10] px-5 py-12 text-white shadow-lg shadow-[#5f0d10]/10">
@@ -72,39 +197,14 @@ export default function MediaPage() {
     لا تنسي الاشتراك في صفحتنا على فيسبوك لمتابعة كل جديد          </p>
         </div>
 
-        <div
-          id="church-facebook-videos"
-          className="grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((video) => (
-            <article
+            <FacebookVideoCard
               key={video}
-              className="w-full max-w-[300px] rounded-2xl border border-[#eee7dc] bg-[#fffdfa] p-2 shadow-[0_8px_24px_rgba(74,54,34,0.06)] transition-shadow hover:shadow-[0_15px_40px_rgba(74,54,34,0.12)]"
-            >
-              <div className="flex min-h-[476px] justify-center overflow-hidden rounded-xl bg-[#f2eee7]">
-                <div
-                  className="fb-video"
-                  data-href={video}
-                  data-width="267"
-                  data-show-text="false"
-                  data-allowfullscreen="true"
-                  data-adapt-container-width="true"
-                >
-                  <div className="fb-xfbml-parse-ignore">
-                    <blockquote cite={video}>
-                      <a href={video}>مشاهدة الفيديو على Facebook</a>
-                    </blockquote>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center justify-center gap-2 py-3">
-                <span className="text-sm text-[#b18a45]">✝</span>
-                <span className="text-xs font-semibold text-[#7E1215] sm:text-sm">
-                كلمات  روحية 
-                </span>
-                <span className="text-sm text-[#b18a45]">✝</span>
-              </div>
-            </article>
+              video={video}
+              sdkReady={sdkReady}
+              sdkError={sdkError}
+            />
           ))}
         </div>
 
