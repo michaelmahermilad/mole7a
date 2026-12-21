@@ -1,109 +1,135 @@
-import Image from 'next/image'
-import React, { useEffect } from 'react'
-  
- function index() {
- 
- 
-  const videos = [
-    "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F951761357210074%2F&show_text=false&width=267&t=0",
-    "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1768221320818787%2F&show_text=false&width=267&t=0",
-    "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2F100068620561703%2Fvideos%2F1915526612395469%2F&show_text=false&width=267&t=0",
+import Script from 'next/script'
+import { useEffect, useState } from 'react'
 
-     "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F955960070226045%2F&show_text=false&width=267&t=0"  ,
+declare global {
+  interface Window {
+    FB?: {
+      XFBML: {
+        parse: (root?: HTMLElement | null) => void
+      }
+    }
+  }
+}
 
-     "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1507572124427730%2F&show_text=false&width=267&t=0"  ,
+const videos = [
+  'https://www.facebook.com/reel/951761357210074/',
+  'https://www.facebook.com/reel/1768221320818787/',
+  'https://www.facebook.com/100068620561703/videos/1915526612395469/',
+  'https://www.facebook.com/reel/955960070226045/',
+  'https://www.facebook.com/reel/1507572124427730/',
+  'https://www.facebook.com/reel/1236537121557947/',
+]
 
-     "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1236537121557947%2F&show_text=false&width=267&t=0"  
-   ];
-const [loaded, setLoaded] = React.useState(false);
+const facebookPage =
+  'https://www.facebook.com/people/%D9%83%D9%86%D9%8A%D8%B3%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D8%B9%D8%B0%D8%B1%D8%A7%D8%A1-%D9%85%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%84%D9%8A%D8%AD%D8%A9/100068620561703/?sk=reels_tab'
 
-   useEffect(() => {
-    setTimeout(() => {
+export default function MediaPage() {
+  const [sdkReady, setSdkReady] = useState(false)
 
-setLoaded(true);
-
-    }, 2500);
-  }, []);
+  useEffect(() => {
+    const root = document.getElementById('church-facebook-videos')
+    if (sdkReady && root && window.FB) {
+      window.FB.XFBML.parse(root)
+    }
+  }, [sdkReady])
 
   return (
-    <div>
- 
-      
-     
+    <main dir="rtl" className="min-h-screen   pb-12 text-[#493f39]">
+      <div id="fb-root" />
+      <Script
+        src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.2"
+        strategy="afterInteractive"
+        onReady={() => setSdkReady(true)}
+      />
 
+      <header className="w-[96%] m-auto mt-5 relative overflow-hidden rounded-b-[2rem] bg-gradient-to-br from-[#7E1215] via-[#741114] to-[#5f0d10] px-5 py-12 text-white shadow-lg shadow-[#5f0d10]/10">
+        <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full border border-[#f1d9a8]/10" />
+        <div className="absolute -left-10 -top-14 h-52 w-52 rounded-full border border-[#f1d9a8]/10" />
 
- 
-
-  
-  <div className="container mx-auto px-10 py-6 text-right lg:mt-5">
-    
-
-        <div className="w-full text-center mx-auto mb-8">
-  <h2 className="text-[15px]  font-bold text-red-900   lg:mb-4">
-    تابعوا خدماتنا الروحية عبر فيسبوك
-  </h2>
- 
-</div>
-
-{loaded?(<div className="w-full text-center mx-auto mb-8">
-    <div className="   flex flex-wrap lg:gap-x-20  mx-auto   justify-center mt-13  mb-10 ">
-      { videos.map((src, index) => (
-        <div
-          key={index}
-          className=" w-full  max-w-[330px]       "
-        >
-          <iframe
-            src={src}
-            className="m-auto   h-[500px] rounded-lg"
-            width="250" height="400"  style={{overflow:'hidden'}}
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowFullScreen
-            title={`Facebook Video ${index + 1}`}
-          />
+        <div className="relative mx-auto max-[97%] text-center">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-[#e2c78f]/45 bg-white/[0.06] text-3xl text-[#e2c78f]">
+            ✝
+          </div>
+          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-[#e2c78f]">
+            كنيسة السيدة العذراء مريم المليحة
+          </p>
+          <h1 className="text-xl font-bold sm:text-xl">
+            تابعوا خدماتنا الروحية عبر فيسبوك
+          </h1>
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-8 text-white/80">
+        مقاطع روحية و تعليمية و فعاليات الكنيسة عبر صفحتنا الرسمية على فيسبوك.
+          </p>
+          <div className="mx-auto mt-7 h-px w-24 bg-[#e2c78f]/80" />
         </div>
-      ))}
+      </header>
 
-
-    </div>
-    
-      <a
-  href="https://www.facebook.com/people/%D9%83%D9%86%D9%8A%D8%B3%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D8%B9%D8%B0%D8%B1%D8%A7%D8%A1-%D9%85%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%84%D9%8A%D8%AD%D8%A9/100068620561703/?sk=reels_tab"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="   inline-block px-4 py-2 bg-red-900 text-white rounded-lg hover:bg-red-800"
->
-✠ مشاهدة المزيد ✠ 
-</a>
-
-
-</div>
-):(
-
-    <div className="w-full text-center mx-auto mb-8">
-  <h2 className="text-[14px]  font-bold text-red-900   mb-200">
-    جاري تحميل الفيديوهات 
-
-    <div className="loader mx-auto mt-10"></div>
-
-    
-  </h2> 
-  </div>
-)
-    
-
-}
-  
-
-                         
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-8 lg:px-12">
+        <div className="mb-8 text-center">
+          <h2 className="text-xl font-bold text-[#7E1215] sm:text-2xl">
       
-      </div>
+          </h2>
+          <p className="mt-2 text-sm text-stone-500">
+    لا تنسي الاشتراك في صفحتنا على فيسبوك لمتابعة كل جديد          </p>
+        </div>
 
+        <div
+          id="church-facebook-videos"
+          className="grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {videos.map((video) => (
+            <article
+              key={video}
+              className="w-full max-w-[300px] rounded-2xl border border-[#eee7dc] bg-[#fffdfa] p-2 shadow-[0_8px_24px_rgba(74,54,34,0.06)] transition-shadow hover:shadow-[0_15px_40px_rgba(74,54,34,0.12)]"
+            >
+              <div className="flex min-h-[476px] justify-center overflow-hidden rounded-xl bg-[#f2eee7]">
+                <div
+                  className="fb-video"
+                  data-href={video}
+                  data-width="267"
+                  data-show-text="false"
+                  data-allowfullscreen="true"
+                  data-adapt-container-width="true"
+                >
+                  <div className="fb-xfbml-parse-ignore">
+                    <blockquote cite={video}>
+                      <a href={video}>مشاهدة الفيديو على Facebook</a>
+                    </blockquote>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center justify-center gap-2 py-3">
+                <span className="text-sm text-[#b18a45]">✝</span>
+                <span className="text-xs font-semibold text-[#7E1215] sm:text-sm">
+                كلمات  روحية 
+                </span>
+                <span className="text-sm text-[#b18a45]">✝</span>
+              </div>
+            </article>
+          ))}
+        </div>
 
+        <div className="mt-10 text-center">
+          <a
+            href={facebookPage}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-3 rounded-full border border-[#8b2635] bg-[#7b2534] px-8 py-4 text-sm font-bold text-white shadow-lg shadow-[#7b2534]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#5e1927]"
+          >
+            <span>✝</span>
+            <span>مشاهدة المزيد من الفيديوهات</span>
+            <span>←</span>
+          </a>
+          <p className="mt-5 text-xs text-stone-500">
+            نسعد بمتابعتكم ومشاركتكم معنا
+          </p>
+        </div>
 
-    </div>
+        <div className="mt-12 flex items-center justify-center gap-3">
+          <span className="h-px w-16 bg-[#d9c9a8]" />
+          <span className="text-lg text-[#b18a45]">✥</span>
+          <span className="h-px w-16 bg-[#d9c9a8]" />
+        </div>
+      </section>
+    </main>
   )
 }
-
-export default index
-
- 
