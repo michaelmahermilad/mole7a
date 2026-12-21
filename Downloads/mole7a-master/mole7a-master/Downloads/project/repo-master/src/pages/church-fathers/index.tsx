@@ -35,7 +35,7 @@ import FR_MINA from './FR_MINA.png'
     {
       name: "أبونا القس فليمون محروس موريس",
       birthDate: "3 مارس 2009 م.",
-      deathDate: "",
+      deathDate: "21 مارس 2026 م.",
        imgsource:Father
     },
     {
