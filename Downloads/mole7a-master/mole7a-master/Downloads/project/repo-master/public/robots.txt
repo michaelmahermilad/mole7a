@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://stmarychurch-elmoleha.vercel.app/sitemap.xml
