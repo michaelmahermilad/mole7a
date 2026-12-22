@@ -29,7 +29,7 @@ export default function About() {
     <div>
 
 
-      <div dir='rtl' className=" mx-auto p-5 lg:p-6 pb-8 text-right ">
+      <div dir='rtl' className="w-[96%] m-auto mt-5  mx-auto lg:p-6 pb-8 text-right ">
         <div className="flex flex-col-reverse self-start lg:flex-col lg:contents gap-6">
  
 

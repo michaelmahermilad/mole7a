@@ -4,11 +4,13 @@
 import { useState, type ReactNode } from "react";
 
 const services = [
-  { name: "سر مسحة المرضى", icon: "✝", description: "طلب صلاة ومسحة للمريض" },
-  { name: "صلاة حميم", icon: "🙏", description: "طلب صلاة حميم" },
+    { name: "حجز معمودية", icon: "🙏", description: "طلب تحديد موعد المعمودية" },
   { name: "افتقاد", icon: "🏠", description: "طلب افتقاد رعوي" },
-  { name: "تبريك منازل", icon: "⌂", description: "طلب صلاة وتبريك المنزل" },
   { name: "اعتراف", icon: "✝", description: "طلب تحديد موعد للاعتراف" },
+  { name: "صلاة حميم", icon: "🙏", description: "طلب صلاة حميم" },
+  { name: "تبريك منازل", icon: "⌂", description: "طلب صلاة وتبريك المنزل" },
+    { name: "سر مسحة المرضى", icon: "✝", description: "طلب صلاة ومسحة للمريض" },
+
 ];
 
 const priests = [
@@ -220,10 +222,10 @@ ${form.notes.trim() || "لا توجد"}
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#f7f5f0] pb-12 text-[#493f39]"
+      className="w-full min-h-screen bg-[#f7f5f0] pb-12 text-[#493f39]"
     >
       {/* Header */}
-      <header className="relative overflow-hidden rounded-b-[2rem] bg-gradient-to-br from-[#7E1215] via-[#741114] to-[#5f0d10] px-5 py-12 text-white shadow-lg shadow-[#5f0d10]/10">
+      <header className=" relative overflow-hidden rounded-b-[2rem] bg-gradient-to-br from-[#7E1215] via-[#741114] to-[#5f0d10] px-5 py-12 text-white shadow-lg shadow-[#5f0d10]/10">
         <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full border border-[#f1d9a8]/10" />
         <div className="absolute -left-10 -top-14 h-52 w-52 rounded-full border border-[#f1d9a8]/10" />
 
@@ -236,7 +238,7 @@ ${form.notes.trim() || "لا توجد"}
           لارسال طلبك عبر واتساب يرجي استكمال البيانات
           </p>
 
-          <h1 className="text-3xl font-bold sm:text-4xl">
+          <h1 className="text-2xl font-bold sm:text-3xl">
             طلب الخدمات الكنسية
           </h1>
 
