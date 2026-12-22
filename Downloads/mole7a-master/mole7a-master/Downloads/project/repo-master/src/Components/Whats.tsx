@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from "react";
 
 const services = [
-    { name: "حجز معمودية", icon: "🙏", description: "طلب تحديد موعد المعمودية" },
+    { name: "حجز معمودية", icon: "👶", description: "طلب تحديد موعد للمعمودية" },
   { name: "افتقاد", icon: "🏠", description: "طلب افتقاد رعوي" },
   { name: "اعتراف", icon: "✝", description: "طلب تحديد موعد للاعتراف" },
   { name: "صلاة حميم", icon: "🙏", description: "طلب صلاة حميم" },
